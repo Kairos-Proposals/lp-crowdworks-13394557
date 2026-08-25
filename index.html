@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairosからのご提案｜セキュリティSaaS開発PM業務</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-deep:#0B1524;
+    --navy-mid:#12283F;
+    --teal:#1F6F78;
+    --teal-bright:#4FD1C5;
+    --amber:#F4A340;
+    --paper:#EEF2F6;
+    --ink:#16202B;
+    --line:#D7DEE6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Noto Sans JP','Zen Kaku Gothic New',sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    font-weight:900;
+    letter-spacing:.02em;
+  }
+  .en{
+    font-family:'Space Grotesk', sans-serif;
+  }
+  a{color:inherit;text-decoration:none;}
+  .container{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:64px 0 96px;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 85% 15%, rgba(31,111,120,0.10), transparent 45%),
+      var(--paper);
+    border-bottom:1px solid var(--line);
+  }
+  .badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:12px;
+    letter-spacing:.14em;
+    color:var(--teal);
+    background:#fff;
+    border:1px solid var(--teal);
+    padding:6px 14px;
+    border-radius:999px;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+  }
+  .badge::before{
+    content:"";
+    width:7px;height:7px;border-radius:50%;
+    background:var(--teal-bright);
+    box-shadow:0 0 0 4px rgba(79,209,197,0.25);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:48px;
+    align-items:center;
+    margin-top:32px;
+  }
+  .hero h1{
+    font-size:clamp(30px,4.2vw,48px);
+    line-height:1.4;
+    margin:20px 0 20px;
+    color:var(--navy-deep);
+  }
+  .hero h1 span{
+    color:var(--teal);
+    position:relative;
+  }
+  .hero p.lead{
+    font-size:16px;
+    color:#3A4A58;
+    max-width:520px;
+  }
+  .hero-sub{
+    margin-top:28px;
+    font-size:13px;
+    color:#5C6B78;
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+  }
+  .hero-sub div{
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .hero-sub b{color:var(--navy-deep);font-family:'Space Grotesk',sans-serif;}
+
+  /* depth visual */
+  .depth-visual{
+    position:relative;
+    background:var(--navy-deep);
+    border-radius:20px;
+    padding:26px 22px;
+    box-shadow:0 30px 60px -20px rgba(11,21,36,0.45);
+  }
+  .depth-visual .cap{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:11px;
+    letter-spacing:.18em;
+    color:#7FA9B4;
+    margin-bottom:16px;
+  }
+  .layer{
+    position:relative;
+    border-radius:10px;
+    padding:14px 16px;
+    margin-bottom:10px;
+    font-size:13px;
+    font-weight:500;
+    color:#DCE7EC;
+    overflow:hidden;
+  }
+  .layer .tag{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:10px;
+    letter-spacing:.12em;
+    opacity:.75;
+    display:block;
+    margin-bottom:2px;
+  }
+  .layer.l1{background:linear-gradient(90deg,#1B3A50,#12283F);}
+  .layer.l2{background:linear-gradient(90deg,#12283F,#0E1F32);}
+  .layer.l3{
+    background:linear-gradient(90deg,#0B1524,#050B14);
+    border:1px solid rgba(244,163,64,0.35);
+  }
+  .layer.l3 .tag{color:var(--amber);opacity:1;}
+  .radar{
+    position:absolute;
+    top:14px;right:14px;
+    width:14px;height:14px;
+    border-radius:50%;
+    background:var(--teal-bright);
+    box-shadow:0 0 0 0 rgba(79,209,197,0.6);
+    animation:pulse 2.2s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(79,209,197,0.55);}
+    70%{box-shadow:0 0 0 16px rgba(79,209,197,0);}
+    100%{box-shadow:0 0 0 0 rgba(79,209,197,0);}
+  }
+
+  /* ---------- SECTION COMMON ---------- */
+  section{padding:88px 0;}
+  .section-label{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:12px;
+    letter-spacing:.2em;
+    color:var(--teal);
+    margin-bottom:10px;
+  }
+  .section-title{
+    font-size:clamp(22px,3vw,32px);
+    color:var(--navy-deep);
+    margin-bottom:28px;
+  }
+
+  /* ---------- UNDERSTANDING ---------- */
+  .understand{
+    background:var(--navy-deep);
+    color:#E7EDF1;
+    position:relative;
+  }
+  .understand .section-label{color:var(--teal-bright);}
+  .understand .section-title{color:#fff;}
+  .quote-block{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    margin-top:20px;
+  }
+  .quote-block .card{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.09);
+    border-radius:14px;
+    padding:28px;
+  }
+  .quote-block .card h3{
+    font-size:16px;
+    color:var(--teal-bright);
+    margin-bottom:12px;
+    font-weight:700;
+  }
+  .quote-block .card p{
+    font-size:14px;
+    color:#C4D0D8;
+  }
+  .highlight-line{
+    margin-top:36px;
+    font-size:18px;
+    font-weight:700;
+    color:#fff;
+    border-left:3px solid var(--amber);
+    padding-left:18px;
+  }
+
+  /* ---------- VALUE CARDS ---------- */
+  .value-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+  }
+  .value-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:30px 26px;
+    position:relative;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .value-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 20px 40px -20px rgba(18,40,63,0.25);
+  }
+  .value-card .num{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:13px;
+    color:var(--teal);
+    letter-spacing:.1em;
+    margin-bottom:14px;
+    display:inline-block;
+  }
+  .value-card h3{
+    font-size:17px;
+    color:var(--navy-deep);
+    margin-bottom:12px;
+  }
+  .value-card p{
+    font-size:13.5px;
+    color:#4A5966;
+  }
+  .value-card::after{
+    content:"";
+    position:absolute;
+    top:26px;right:26px;
+    width:8px;height:8px;
+    border-radius:50%;
+    background:var(--amber);
+    opacity:.8;
+  }
+
+  /* ---------- TIMELINE ---------- */
+  .flow{
+    background:linear-gradient(180deg,#fff, #EEF2F6 90%);
+  }
+  .timeline{
+    position:relative;
+    margin-top:40px;
+    padding-left:26px;
+    border-left:2px solid var(--line);
+  }
+  .tl-item{
+    position:relative;
+    padding:0 0 40px 26px;
+  }
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:"";
+    position:absolute;
+    left:-35px;top:2px;
+    width:14px;height:14px;
+    border-radius:50%;
+    background:var(--navy-deep);
+    border:3px solid var(--teal-bright);
+  }
+  .tl-item .phase{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:12px;
+    color:var(--teal);
+    letter-spacing:.12em;
+    margin-bottom:6px;
+  }
+  .tl-item h3{
+    font-size:17px;
+    color:var(--navy-deep);
+    margin-bottom:8px;
+  }
+  .tl-item p{
+    font-size:13.5px;
+    color:#4A5966;
+    max-width:640px;
+  }
+
+  /* ---------- CTA ---------- */
+  .cta{
+    background:var(--navy-deep);
+    color:#fff;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .cta::before{
+    content:"";
+    position:absolute;
+    width:600px;height:600px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(79,209,197,0.16), transparent 60%);
+    top:-260px;left:50%;
+    transform:translateX(-50%);
+  }
+  .cta h2{
+    font-size:clamp(24px,3.4vw,34px);
+    margin-bottom:16px;
+    position:relative;
+  }
+  .cta p{
+    color:#B9C7CF;
+    max-width:520px;
+    margin:0 auto 32px;
+    position:relative;
+    font-size:14.5px;
+  }
+  .cta-btn{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--amber);
+    color:var(--navy-deep);
+    font-weight:700;
+    padding:16px 34px;
+    border-radius:999px;
+    font-size:15px;
+    letter-spacing:.02em;
+    box-shadow:0 12px 30px -8px rgba(244,163,64,0.5);
+    transition:transform .2s ease;
+  }
+  .cta-btn:hover{transform:translateY(-2px);}
+  .cta-foot{
+    margin-top:26px;
+    font-size:12px;
+    color:#7B8C97;
+    position:relative;
+  }
+
+  footer{
+    background:#0B1524;
+    color:#5C6B78;
+    text-align:center;
+    padding:24px;
+    font-size:12px;
+    border-top:1px solid rgba(255,255,255,0.06);
+  }
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .quote-block{grid-template-columns:1fr;}
+    .value-grid{grid-template-columns:1fr;}
+    section{padding:64px 0;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="container">
+      <span class="badge">KAIROS PROPOSAL</span>
+      <div class="hero-grid">
+        <div>
+          <h1>見えない脅威を、<br><span>見える体制</span>に変える。</h1>
+          <p class="lead">
+            ダークウェブ監視とASM（攻撃対象領域の可視化）――お客様のプロダクトが
+            可視化しているのは「他社のリスク」です。その開発体制自体を、
+            安定して価値を出し続けられる形に可視化・再設計するご提案です。
+          </p>
+          <div class="hero-sub">
+            <div><b class="en">01</b> 開発PM／業務委託</div>
+            <div><b class="en">02</b> フルリモート対応</div>
+            <div><b class="en">03</b> Kairos継続体制構築支援</div>
+          </div>
+        </div>
+        <div class="depth-visual">
+          <span class="cap en">ATTACK SURFACE / LAYER MAP</span>
+          <div class="layer l1"><span class="tag en">SURFACE</span>プロダクト・開発チーム（稼働中）</div>
+          <div class="layer l2"><span class="tag en">DEEP</span>リリースプロセス・品質基準（未整備）</div>
+          <div class="layer l3">
+            <span class="tag en">DARK / RISK</span>
+            体制不在によるリスクの蓄積
+            <div class="radar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UNDERSTANDING -->
+  <section class="understand">
+    <div class="container">
+      <div class="section-label en">UNDERSTANDING</div>
+      <h2 class="section-title">「作れる」の先にある、「出し続けられる」の壁。</h2>
+      <div class="quote-block">
+        <div class="card">
+          <h3>今の状態</h3>
+          <p>
+            手を動かす開発メンバーは揃っている。機能は作れる。
+            しかしセキュリティSaaSという特性上、品質を担保しながら
+            継続的にリリースを重ねる「型」がまだ組織に根付いていない――
+            そんな踊り場にいらっしゃると理解しています。
+          </p>
+        </div>
+        <div class="card">
+          <h3>本質的な課題</h3>
+          <p>
+            ダークウェブ監視・ASMは「検知の正確さ」と「更新の速さ」が
+            信頼に直結するプロダクトです。属人的な開発運用のままでは、
+            成果物の質は上がっても、リリースの再現性・スピードが頭打ちになります。
+          </p>
+        </div>
+      </div>
+      <p class="highlight-line">
+        必要なのは、もう一人の開発者ではなく、チームの力を安定してリリースに変換する「PM」です。
+      </p>
+    </div>
+  </section>
+
+  <!-- VALUE -->
+  <section>
+    <div class="container">
+      <div class="section-label en">VALUE</div>
+      <h2 class="section-title">Kairosがご提供できること</h2>
+      <div class="value-grid">
+        <div class="value-card">
+          <span class="num en">01</span>
+          <h3>リリース体制の再設計</h3>
+          <p>属人化した開発フローを棚卸しし、継続的にリリースできるプロセス（レビュー・QA・デプロイ）を設計します。</p>
+        </div>
+        <div class="value-card">
+          <span class="num en">02</span>
+          <h3>品質担保の仕組み化</h3>
+          <p>セキュリティプロダクトに求められる検証観点を整理し、機能追加と品質維持を両立するチェック体制を構築します。</p>
+        </div>
+        <div class="value-card">
+          <span class="num en">03</span>
+          <h3>ダークウェブ/ASM領域の知見</h3>
+          <p>セキュリティ関連SaaSの開発特性を理解した上でPMとして参画。用語や優先度判断で開発陣との齟齬を作りません。</p>
+        </div>
+        <div class="value-card">
+          <span class="num en">04</span>
+          <h3>フルリモートでの推進力</h3>
+          <p>非同期コミュニケーションを前提に、進捗の可視化・意思決定のスピードを落とさない運営スタイルで伴走します。</p>
+        </div>
+        <div class="value-card">
+          <span class="num en">05</span>
+          <h3>自走化までの伴走</h3>
+          <p>最終的にはKairosが抜けても回る体制を目標に、ドキュメント化とチームへの権限移譲まで設計します。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOW -->
+  <section class="flow">
+    <div class="container">
+      <div class="section-label en">PROCESS</div>
+      <h2 class="section-title">進め方のイメージ</h2>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="phase en">WEEK 1–2</div>
+          <h3>現状ヒアリング・体制診断</h3>
+          <p>開発チームの現状フロー、直近のリリース状況、ボトルネックを整理し、課題の見取り図を作成します。</p>
+        </div>
+        <div class="tl-item">
+          <div class="phase en">WEEK 3–4</div>
+          <h3>リリースプロセス設計</h3>
+          <p>品質基準・レビュー体制・リリースサイクルを設計し、チームと合意形成のうえ運用ルールとして落とし込みます。</p>
+        </div>
+        <div class="tl-item">
+          <div class="phase en">MONTH 2–3</div>
+          <h3>導入・伴走運用</h3>
+          <p>実際のリリースサイクルの中でPMとして稼働し、運用しながら微調整。ダークウェブ監視／ASM双方の開発を並走支援します。</p>
+        </div>
+        <div class="tl-item">
+          <div class="phase en">MONTH 3〜</div>
+          <h3>定着・自走化</h3>
+          <p>体制が定着した段階で、チームメンバーへの権限・判断基準の移譲を進め、持続可能な開発体制へ引き渡します。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="container">
+      <h2>まずは30分、現状の体制についてお話しませんか。</h2>
+      <p>
+        開発メンバーはすでに揃っています。あとはその力を、安定した
+        リリースと品質に変換する仕組みだけ。Kairosがその設計と伴走を担います。
+      </p>
+      <a href="#" class="cta-btn">Kairosに相談する →</a>
+      <div class="cta-foot en">KAIROS — Web / System Development Team</div>
+    </div>
+  </section>
+
+  <footer>
+    © Kairos. Proposal for ダックスカンパニー様 — セキュリティSaaS開発PM募集に関するご提案
+  </footer>
+
+</body>
+</html>
